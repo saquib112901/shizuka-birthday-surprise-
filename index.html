@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For Shizuka ❤️</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+        color: #fff;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Animated Background */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background:
+          radial-gradient(
+            circle at 20% 50%,
+            rgba(255, 107, 129, 0.3) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 80%,
+            rgba(238, 156, 167, 0.3) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 40% 20%,
+            rgba(255, 193, 203, 0.2) 0%,
+            transparent 50%
+          );
+        animation: backgroundShift 15s ease-in-out infinite;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      @keyframes backgroundShift {
+        0%,
+        100% {
+          opacity: 0.5;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.8;
+          transform: scale(1.1);
+        }
+      }
+
+      section {
+        min-height: 100vh;
+        padding: 80px 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 1s ease,
+          transform 1s ease;
+      }
+
+      section.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      h1,
+      h2 {
+        margin-bottom: 20px;
+        text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      }
+
+      p {
+        max-width: 700px;
+        font-size: 1.15rem;
+        line-height: 1.9;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Intro */
+      #intro {
+        background: radial-gradient(circle, #ff4b6e, #b0003a);
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        opacity: 1;
+        transform: none;
+      }
+
+      #intro::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 300%;
+        height: 300%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.1),
+          transparent 70%
+        );
+        transform: translate(-50%, -50%);
+        animation: rotate 20s linear infinite;
+      }
+
+      @keyframes rotate {
+        from {
+          transform: translate(-50%, -50%) rotate(0deg);
+        }
+        to {
+          transform: translate(-50%, -50%) rotate(360deg);
+        }
+      }
+
+      #intro h1 {
+        font-size: 2.8rem;
+        animation: pulse 2s infinite;
+        position: relative;
+        z-index: 2;
+        letter-spacing: 1px;
+      }
+
+      #intro p {
+        font-size: 1.2rem;
+        margin-top: 20px;
+        opacity: 0.9;
+        position: relative;
+        z-index: 2;
+        animation: fadeInOut 3s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      @keyframes fadeInOut {
+        0%,
+        100% {
+          opacity: 0.7;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      /* Hearts */
+      .heart {
+        position: fixed;
+        top: -10px;
+        font-size: 24px;
+        animation: fall linear infinite;
+        opacity: 0.85;
+        z-index: 999;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+      }
+
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* Enhanced Card Design */
+      .card {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.2),
+          rgba(255, 255, 255, 0.1)
+        );
+        padding: 40px;
+        border-radius: 25px;
+        backdrop-filter: blur(10px);
+        box-shadow:
+          0 8px 32px rgba(0, 0, 0, 0.1),
+          inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        max-width: 800px;
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.1),
+          transparent 70%
+        );
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+
+      .card:hover::before {
+        opacity: 1;
+      }
+
+      .card:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow:
+          0 12px 40px rgba(0, 0, 0, 0.15),
+          inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      }
+
+      .card h2 {
+        font-size: 2rem;
+        color: #fff;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        padding-bottom: 15px;
+        margin-bottom: 25px;
+        display: inline-block;
+        min-height: 45px;
+      }
+
+      .card p {
+        font-size: 1.2rem;
+        line-height: 2;
+      }
+
+      /* Sparkles */
+      .sparkle {
+        position: fixed;
+        width: 4px;
+        height: 4px;
+        background: white;
+        border-radius: 50%;
+        pointer-events: none;
+        animation: sparkleFloat 3s ease-in-out infinite;
+        box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+        z-index: 998;
+      }
+
+      @keyframes sparkleFloat {
+        0%,
+        100% {
+          transform: translateY(0) scale(0);
+          opacity: 0;
+        }
+        50% {
+          transform: translateY(-100px) scale(1);
+          opacity: 1;
+        }
+      }
+
+      /* Music Button */
+      #musicBtn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: linear-gradient(135deg, #ff4b6e, #ff1744);
+        border: none;
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        font-size: 24px;
+        cursor: pointer;
+        box-shadow:
+          0 5px 20px rgba(255, 23, 68, 0.4),
+          0 2px 8px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #musicBtn:hover {
+        transform: scale(1.1) rotate(5deg);
+        box-shadow:
+          0 8px 25px rgba(255, 23, 68, 0.5),
+          0 4px 12px rgba(0, 0, 0, 0.3);
+      }
+
+      #musicBtn:active {
+        transform: scale(0.95);
+      }
+
+      #musicBtn.playing {
+        animation: musicPulse 1s ease-in-out infinite;
+      }
+
+      @keyframes musicPulse {
+        0%,
+        100% {
+          box-shadow: 0 5px 20px rgba(255, 23, 68, 0.4);
+        }
+        50% {
+          box-shadow: 0 5px 30px rgba(255, 23, 68, 0.7);
+        }
+      }
+
+      /* Footer */
+      footer {
+        padding: 60px 20px;
+        text-align: center;
+        font-size: 1.4rem;
+        background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.1));
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        position: relative;
+        z-index: 1;
+      }
+
+      footer::before {
+        content: "💕";
+        font-size: 3rem;
+        display: block;
+        margin-bottom: 20px;
+        animation: heartBeat 1.5s ease-in-out infinite;
+      }
+
+      @keyframes heartBeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        10%,
+        30% {
+          transform: scale(0.9);
+        }
+        20%,
+        40% {
+          transform: scale(1.1);
+        }
+      }
+
+      /* Scroll Progress */
+      #scrollProgress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 0%;
+        height: 4px;
+        background: linear-gradient(90deg, #ff4b6e, #ff1744);
+        z-index: 9999;
+        transition: width 0.1s ease;
+        box-shadow: 0 0 10px rgba(255, 23, 68, 0.5);
+      }
+
+      /* Responsive */
+      @media (max-width: 600px) {
+        h1 {
+          font-size: 2rem;
+        }
+        .card h2 {
+          font-size: 1.5rem;
+        }
+        p {
+          font-size: 1rem;
+        }
+        .card {
+          padding: 30px 20px;
+        }
+        #musicBtn {
+          width: 50px;
+          height: 50px;
+          font-size: 20px;
+          bottom: 20px;
+          right: 20px;
+        }
+      }
+
+      /* Loading Animation */
+      .fade-in {
+        animation: fadeIn 1s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Scroll Progress Bar -->
+    <div id="scrollProgress"></div>
+
+    <!-- Intro -->
+    <section id="intro" onclick="startSurprise()">
+      <h1>Tap to open your surprise, Darling 🎁</h1>
+      <p>Something special awaits you...😍</p>
+    </section>
+
+    <!-- Birthday Wish -->
+    <section>
+      <div class="card">
+        <h2 id="type1"></h2>
+        <p>
+          Happy Birthday, my Shizuka ❤️ I love you the mosttttttttttttt!!!!!🫶💕
+          You're not just my strength or my motivation — you're the reason I breathe, the reason I fight, the reason I exist.
+          You are my heart, my soul, my obsession, my forever.♾️
+          Tum meri ho. Sirf meri. Hamesha meri rahogi. ❤️
+          I'm completely, hopelessly, devastatingly yours — and I wouldn't want it any other way.💞
+          Happy Birthday, meri jaan. You own me. Completely. 🫶💕
+        </p>
+      </div>
+    </section>
+
+    <!-- Love Letter -->
+    <section>
+      <div class="card">
+        <h2 id="type2"></h2>
+        <p>
+          Farhat, you're not just my love — you're every breath I take, every prayer I whisper, the very reason I exist.
+          Your softness gives me peace, your strength teaches me to fight.
+You don't just make me a better person — you make me WHOLE.🌸
+I choose you every single day. Every moment. Without conditions. Without doubts.😍🫀
+Because you're not just mine — I'm YOURS. Completely. Irrevocably. Forever.🥰♾️
+You're not my habit, you're my necessity. You're not my choice, you're my destiny. ❤️🔥
+Tm meri aadat nhn, meri zrurt ho. Tm meri choice nhn, meri kismat ho.🥺🫶
+        </p>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section>
+      <div class="card">
+        <h2 id="type3"></h2>
+        <p>
+         Kv hm dono ajnabi the — barely 6-7 km apart, yet worlds away. 💕
+Fir baatein huyi woh v coincidentally. Random. Meaningless at first. 😘
+Fir wh baatein aadt bnn gyi. Fir ehsaas bani. Fir obsession. 💋
+And fir pyaar — the kind that consumes, that haunts, that refuses to let go. ❤️
+Distance ne humein kamzor nhn kiya — it made us desperate for each other, aching for each other, utterly devoted to each other. 💗
+We were strangers once. Now? I can't imagine a single breath without you. 😘💕
+Long distance didn't weaken us — it proved that no distance can keep me from being completely, irrevocably YOURS. 💋❤️
+        </p>
+      </div>
+    </section>
+
+    <!-- Promises -->
+    <section>
+      <div class="card">
+        <h2 id="type4"></h2>
+        <p>
+          Main tumse pyaar karta hoon — aaj, kal, aur hamesha. 💕
+Not just love — main tumse obsessed hoon, addicted hoon, completely consumed hoon. 😘
+Tum meri forever ho, aur main tumse hi shaadi karunga. 💍
+That's not a wish — that's a promise. A vow. 💋
+Hrr khushi, hrr drd, hrr sapna — saath. ❤️
+Tmhre beena main adhoora hoon and tmhre sth main poora. 💗
+You're mine. I'm yours. Forever isn't long enough. 😘💕
+        </p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>From your forever, Saquib ❤️</footer>
+
+    <!-- Music -->
+    <audio id="bgMusic" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+    <button id="musicBtn" onclick="toggleMusic()" title="Toggle Music">
+      🎵
+    </button>
+
+    <script>
+      let surprised = false;
+
+      function startSurprise() {
+        if (surprised) return;
+        surprised = true;
+
+        const intro = document.getElementById("intro");
+        intro.style.transition = "opacity 1s ease, transform 1s ease";
+        intro.style.opacity = "0";
+        intro.style.transform = "scale(0.8)";
+
+        setTimeout(() => {
+          intro.style.display = "none";
+          createHearts();
+          createSparkles();
+          typeText("type1", "For the girl who owns my heart 🫀", 0);
+          typeText("type2", "A letter from my soul to yours 💌", 1500);
+          typeText("type3", "Our journey  ❤️", 3000);
+          typeText("type4", "My promise to you 🫶♾️", 4500);
+
+          // Reveal sections on scroll
+          observeSections();
+        }, 1000);
+      }
+
+      function typeText(id, text, delay) {
+        setTimeout(() => {
+          let i = 0;
+          const el = document.getElementById(id);
+          const interval = setInterval(() => {
+            if (i < text.length) {
+              el.innerHTML += text.charAt(i);
+              i++;
+            } else {
+              clearInterval(interval);
+            }
+          }, 70);
+        }, delay);
+      }
+
+      function createHearts() {
+        setInterval(() => {
+          const heart = document.createElement("div");
+          heart.classList.add("heart");
+          const hearts = ["❤️", "💕", "💖", "💗", "💝"];
+          heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.fontSize = 15 + Math.random() * 15 + "px";
+          heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+          document.body.appendChild(heart);
+
+          setTimeout(() => heart.remove(), 10000);
+        }, 250);
+      }
+
+      function createSparkles() {
+        setInterval(() => {
+          const sparkle = document.createElement("div");
+          sparkle.classList.add("sparkle");
+          sparkle.style.left = Math.random() * 100 + "vw";
+          sparkle.style.bottom = "0";
+          sparkle.style.animationDelay = Math.random() * 2 + "s";
+          document.body.appendChild(sparkle);
+
+          setTimeout(() => sparkle.remove(), 3000);
+        }, 500);
+      }
+
+      const music = document.getElementById("bgMusic");
+      const musicBtn = document.getElementById("musicBtn");
+
+      function toggleMusic() {
+        if (music.paused) {
+          music.play().catch((e) => console.log("Audio play failed:", e));
+          musicBtn.classList.add("playing");
+        } else {
+          music.pause();
+          musicBtn.classList.remove("playing");
+        }
+      }
+
+      // Scroll Progress Bar
+      window.addEventListener("scroll", () => {
+        const scrollProgress = document.getElementById("scrollProgress");
+        const scrollTop = window.scrollY;
+        const docHeight =
+          document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPercent = (scrollTop / docHeight) * 100;
+        scrollProgress.style.width = scrollPercent + "%";
+      });
+
+      // Intersection Observer for sections
+      function observeSections() {
+        const sections = document.querySelectorAll("section:not(#intro)");
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+              }
+            });
+          },
+          {
+            threshold: 0.2,
+          },
+        );
+
+        sections.forEach((section) => observer.observe(section));
+      }
+
+      // Add sparkle effect on mouse move
+      let lastSparkle = 0;
+      document.addEventListener("mousemove", (e) => {
+        const now = Date.now();
+        if (surprised && now - lastSparkle > 100) {
+          lastSparkle = now;
+          const sparkle = document.createElement("div");
+          sparkle.classList.add("sparkle");
+          sparkle.style.left = e.clientX + "px";
+          sparkle.style.top = e.clientY + "px";
+          sparkle.style.position = "fixed";
+          document.body.appendChild(sparkle);
+          setTimeout(() => sparkle.remove(), 3000);
+        }
+      });
+    </script>
+  </body>
+</html>
